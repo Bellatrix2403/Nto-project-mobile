@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ru.nto.guestmanagement.mobile.task.a1.PassHolderCardTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-11-30T16:22:19.994Z" hostname="STUDENT-IT-7" time="15.451">
+  <properties/>
+  <testcase name="organizationKeepsOriginalTextAndHidesBlankValues" classname="ru.nto.guestmanagement.mobile.task.a1.PassHolderCardTest" time="13.659"/>
+  <testcase name="midnightCrossoverUsesSeparateDatetimesWithoutComma" classname="ru.nto.guestmanagement.mobile.task.a1.PassHolderCardTest" time="0.083"/>
+  <testcase name="longHolderNameWrapsWithoutEllipsis" classname="ru.nto.guestmanagement.mobile.task.a1.PassHolderCardTest" time="0.272"/>
+  <testcase name="sameCalendarDayUsesDateAndTimeRange" classname="ru.nto.guestmanagement.mobile.task.a1.PassHolderCardTest" time="0.138"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

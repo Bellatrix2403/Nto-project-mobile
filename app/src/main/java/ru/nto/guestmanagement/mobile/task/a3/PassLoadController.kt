@@ -25,36 +25,36 @@ class PassLoadController(
     private val _state = MutableStateFlow<PassScreenState>(PassScreenState.InitialLoading)
     val state: StateFlow<PassScreenState> = _state.asStateFlow()
 
-    private var running = false
     private var started = false
 
+    @Synchronized
     fun start() {
-        if (started || running) return
+        if (started) return
         started = true
         load { PassScreenState.InitialError(it.message?.takeIf { it.isNotBlank() } ?: "Не удалось загрузить пропуск") }
     }
 
+    @Synchronized
     fun retry() {
-        if (running || _state.value !is PassScreenState.InitialError) return
+        if (_state.value !is PassScreenState.InitialError) return
         _state.value = PassScreenState.InitialLoading
         load { PassScreenState.InitialError(it.message?.takeIf { it.isNotBlank() } ?: "Не удалось загрузить пропуск") }
     }
 
+    @Synchronized
     fun refresh() {
         val current = _state.value
-        if (running || current !is PassScreenState.Content) return
+        if (current !is PassScreenState.Content || current.isRefreshing) return
         _state.value = current.copy(isRefreshing = true)
         load { current.copy(isRefreshing = false, isOffline = true) }
     }
 
     private fun load(onError: (Throwable) -> PassScreenState) {
-        running = true
         scope.launch {
             repository.load().fold(
                 onSuccess = { _state.value = PassScreenState.Content(it, false, false) },
                 onFailure = { _state.value = onError(it) }
             )
-            running = false
         }
     }
 }

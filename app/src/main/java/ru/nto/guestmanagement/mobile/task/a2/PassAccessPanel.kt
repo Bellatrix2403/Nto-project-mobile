@@ -44,7 +44,7 @@ fun PassAccessPanel(
         PassStatus.EXHAUSTED -> "Лимит проходов исчерпан" to R.color.status_exhausted
         PassStatus.ACTIVE -> "Активен" to R.color.status_active
     }
-
+    val statusColor = colorResource(id = colorResId)
     Column(
         modifier = modifier
             .fillMaxWidth()
@@ -52,6 +52,7 @@ fun PassAccessPanel(
     ) {
         Text(
             text = statusText,
+            color = statusColor,
             modifier = Modifier
                 .fillMaxWidth()
                 .testTag(TestIds.PASS_STATUS)

@@ -18,9 +18,9 @@ import java.time.LocalDateTime
 
 /** A2. Чистая функция: статус пропуска на момент [now] по правилу из технического задания. */
 fun calculatePassStatus(pass: PassDetails, scans: List<Scan>, now: LocalDateTime): PassStatus {
-   if (pass.revokedAt != null) {
-       return PassStatus.BLOCKED
-   }
+    if (pass.revokedAt != null) {
+        return PassStatus.BLOCKED
+    }
     if (now.isBefore(pass.validFrom)){
         return PassStatus.NOT_STARTED
     }
@@ -28,18 +28,13 @@ fun calculatePassStatus(pass: PassDetails, scans: List<Scan>, now: LocalDateTime
         return PassStatus.EXPIRED
     }
 
+    if (pass.maxEntries <= 0) return PassStatus.EXHAUSTED
     var entriesCount = 0
-    for (i in 0 until scans.size){
-        val scan = scans[i]
-        if (scan.direction == ScanDirection.ENTRY){
-            if (!scan.scannedAt.isAfter(now)){
-                entriesCount = entriesCount + 1
-            }
+    for (scan in scans) {
+        if (scan.direction == ScanDirection.ENTRY && !scan.scannedAt.isAfter(now)) {
+            entriesCount++
+            if (entriesCount >= pass.maxEntries) return PassStatus.EXHAUSTED
         }
-    }
-
-    if (entriesCount >= pass.maxEntries) {
-        return PassStatus.EXHAUSTED
     }
     return PassStatus.ACTIVE
 }
